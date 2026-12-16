@@ -1,0 +1,8 @@
+﻿add_executable(ccsds_rx_example example.c)
+target_link_libraries(ccsds_rx_example PRIVATE ccsds_rx::ccsds_rx)
+target_include_directories(ccsds_rx_example PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+if(MSVC)
+    target_compile_options(ccsds_rx_example PRIVATE /W4 /WX)
+else()
+    target_compile_options(ccsds_rx_example PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()

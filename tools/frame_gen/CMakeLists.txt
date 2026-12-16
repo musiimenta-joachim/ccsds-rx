@@ -1,0 +1,12 @@
+﻿cmake_minimum_required(VERSION 3.16)
+project(ccsds_rx_frame_gen LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+add_executable(frame_gen frame_gen.c)
+if(MSVC)
+    target_compile_options(frame_gen PRIVATE /W4 /WX)
+else()
+    target_compile_options(frame_gen PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
